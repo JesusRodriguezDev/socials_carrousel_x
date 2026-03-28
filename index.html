@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* REMOVED 'zoom: 2.0'. Instead, we scale the elements 
+           directly for better performance in TikTok Live Studio.
+        */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: transparent; 
+            font-family: 'Kristen ITC', sans-serif;
+        }
+
+        .container {
+            /* Width is now 1200px to match your previous 600px * 2 zoom */
+            width: 1200px; 
+            height: 100px;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .ticker-wrapper {
+            display: flex;
+            width: max-content;
+            /* 25s for the scroll speed */
+            animation: continuous-scroll 25s linear infinite;
+            
+            /* PERFORMANCE TRIFECTA: Forces GPU to take over the work */
+            will-change: transform; 
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 0 40px; /* Doubled from 20px */
+            font-size: 2.2rem; /* Doubled from 1.1rem */
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .item i { 
+            margin-right: 20px; 
+            font-size: 2.6rem; /* Doubled from 1.3rem */
+        }
+
+        /* Brand Colors */
+        .fa-tiktok { color: #ff0050; }
+        .fa-twitch { color: #a970ff; }
+        .fa-youtube { color: #ff0000; }
+
+        /* THE FIX: Using translate3d(x, y, z) triggers 
+           Hardware Acceleration in TikTok Live Studio.
+        */
+        @keyframes continuous-scroll {
+            0% { 
+                transform: translate3d(0, 0, 0); 
+            }
+            100% { 
+                /* We scroll -50% because the HTML has a duplicate set of names */
+                transform: translate3d(-50%, 0, 0); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ticker-wrapper">
+            <div class="item"><i class="fab fa-tiktok"></i> xerberuz_games</div>
+            <div class="item"><i class="fab fa-twitch"></i> xerberuz_games</div>
+            <div class="item"><i class="fab fa-youtube"></i> xerberuz_games</div>
+            <div class="item"><i class="fab fa-tiktok"></i> xerberuz_games</div>
+            <div class="item"><i class="fab fa-twitch"></i> xerberuz_games</div>
+            <div class="item"><i class="fab fa-youtube"></i> xerberuz_games</div>
+        </div>
+    </div>
+</body>
+</html>
